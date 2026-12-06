@@ -1,0 +1,34 @@
+name: strix-pentest
+services:
+  strix:
+    build: .
+    image: local/strix-cli:1.8.0
+    env_file:
+      - path: .env
+        format: raw
+    environment:
+      DOCKER_HOST: unix:///var/run/docker.sock
+      STRIX_IMAGE: ghcr.io/usestrix/strix-sandbox:1.4.2
+      STRIX_DOCKER_SANDBOX_NETWORK: strix-pentest-sandbox
+      TARGET: ${TARGET:-}
+      BUDGET: ${BUDGET:-10}
+      WRAPPER_SCAN_MODE: ${WRAPPER_SCAN_MODE:-quick}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: ./strix_runs
+        target: /work/strix_runs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./scope.md
+        target: /work/scope.md
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - sandbox
+networks:
+  sandbox:
+    name: strix-pentest-sandbox
+
