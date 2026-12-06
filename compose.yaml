@@ -8,7 +8,7 @@ services:
         format: raw
     environment:
       DOCKER_HOST: unix:///var/run/docker.sock
-      STRIX_IMAGE: ghcr.io/usestrix/strix-sandbox:1.4.2
+      STRIX_IMAGE: ghcr.io/usestrix/strix-sandbox@sha256:3f1bf575830745935d8102aadcf70de66e4c3df174ecc375c715c51bf81ca719
       STRIX_DOCKER_SANDBOX_NETWORK: strix-pentest-sandbox
       TARGET: ${TARGET:-}
       BUDGET: ${BUDGET:-10}
@@ -31,4 +31,3 @@ services:
 networks:
   sandbox:
     name: strix-pentest-sandbox
-
